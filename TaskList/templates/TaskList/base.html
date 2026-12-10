@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TaskList{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'TaskList/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{% url 'home' %}">
+            <span class="brand-mark">TL</span>
+            <span class="brand-text">TaskList</span>
+        </a>
+        <div class="header-actions">
+            {% if user.is_authenticated %}
+                <span class="user-chip">{{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-ghost">Log out</button>
+                </form>
+            {% else %}
+                <a class="btn btn-ghost" href="{% url 'login' %}">Log in</a>
+                <a class="btn btn-primary btn-sm" href="{% url 'register' %}">Sign up</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="page">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

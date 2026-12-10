@@ -1,0 +1,40 @@
+{% extends 'TaskList/base.html' %}
+
+{% block title %}Dashboard · TaskList{% endblock %}
+
+{% block content %}
+<section class="dashboard">
+    <div class="hero-card">
+        <p class="eyebrow">Dashboard</p>
+        <h1>Hi, {{ user.username }}!</h1>
+        <p class="subtitle">You're signed in. This is your TaskList workspace.</p>
+        <div class="hero-meta">Joined {{ user.date_joined|date:"M d, Y" }} &middot; {{ user.email|default:"No email set" }}</div>
+    </div>
+
+    <div class="dashboard-grid">
+        <article class="panel">
+            <h2>Task Board</h2>
+            <p>The CRUD task list will live here once it's connected to this page.</p>
+            <span class="pill">Coming soon</span>
+        </article>
+
+        <article class="panel">
+            <h2>Your Account</h2>
+            <dl class="account-list">
+                <div>
+                    <dt>Username</dt>
+                    <dd>{{ user.username }}</dd>
+                </div>
+                <div>
+                    <dt>Email</dt>
+                    <dd>{{ user.email|default:"—" }}</dd>
+                </div>
+                <div>
+                    <dt>Status</dt>
+                    <dd><span class="status-dot"></span>Active</dd>
+                </div>
+            </dl>
+        </article>
+    </div>
+</section>
+{% endblock %}
